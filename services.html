@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — MindSmartAI</title>
+  <meta name="description" content="Explore MindSmartAI's full suite of services: AI agency solutions, web development, digital marketing, social media, SEO, and branding." />
+  <meta property="og:title" content="Services — MindSmartAI" />
+  <meta property="og:description" content="Six expert services. One intelligent agency." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Services page styles ─────────────────────────── */
+
+    /* Hero */
+    .srv-hero {
+      position: relative; min-height: 70dvh;
+      display: flex; align-items: center; padding-top: 100px; overflow: hidden;
+    }
+    .srv-hero-content { max-width: 760px; }
+    .srv-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
+      color: var(--text); margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s both;
+    }
+    .srv-hero-title span { color: var(--blue); }
+    .srv-hero-sub {
+      font-size: 1.15rem; color: var(--muted); font-weight: 300; line-height: 1.75;
+      max-width: 540px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.45s both;
+    }
+    .srv-hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.6s both;
+    }
+    .srv-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-pill); padding: 0.45rem 1.1rem;
+      font-size: 0.82rem; font-weight: 500; color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .srv-badge .dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
+
+    /* Service Detail Sections */
+    .service-detail {
+      padding: var(--2xl) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-detail:nth-child(even) { background: var(--bg2); }
+    .sd-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--xl); align-items: center;
+    }
+    .sd-grid.reverse { direction: rtl; }
+    .sd-grid.reverse > * { direction: ltr; }
+    .sd-media {
+      position: relative; border-radius: 20px; overflow: hidden;
+      aspect-ratio: 4/3; box-shadow: var(--shadow-lg);
+    }
+    .sd-media video { width: 100%; height: 100%; object-fit: cover; }
+    .sd-media-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,108,255,0.15) 0%, transparent 60%);
+    }
+    .sd-badge-float {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      padding: 1rem 1.3rem; display: flex; align-items: center; gap: 0.7rem;
+    }
+    .sdf-icon { font-size: 1.6rem; }
+    .sdf-text { display: flex; flex-direction: column; }
+    .sdf-num { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text); line-height: 1; }
+    .sdf-label { font-size: 0.72rem; color: var(--muted); }
+
+    .sd-content { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sd-number {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .sd-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.1;
+    }
+    .sd-title span { color: var(--blue); }
+    .sd-desc { font-size: 1rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+    .sd-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+    }
+    .sd-feat {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--text); font-weight: 500;
+    }
+    .sd-feat::before {
+      content: '→'; color: var(--blue); font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .sd-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* Mini CTA */
+    .services-mini-cta {
+      padding: var(--xl) 0; background: var(--text); text-align: center;
+    }
+    .smc-inner { max-width: 720px; margin: 0 auto; }
+    .smc-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-bottom: 1rem;
+    }
+    .smc-title span { color: var(--blue); }
+    .smc-sub { font-size: 1rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-weight: 300; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px);} to {opacity:1;transform:translateY(0);} }
+
+    @media (max-width: 900px) {
+      .sd-grid, .sd-grid.reverse { grid-template-columns: 1fr; direction: ltr; }
+      .sd-media { aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="about.html">About</a><a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero ── -->
+  <section class="srv-hero">
+    <div class="video-bg-wrap">
+      <video autoplay muted loop playsinline preload="metadata" class="bg-video">
+        <source src="videos/services-hero.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="container section-content">
+      <div class="srv-hero-content">
+        <div class="section-label" style="animation: fadeUp 0.8s var(--ease-out) 0.15s both; display:inline-flex;">Our Services</div>
+        <h1 class="srv-hero-title">Six Services.<br><span>One Intelligent</span><br>Agency.</h1>
+        <p class="srv-hero-sub">Every service we offer is designed to compound — web drives SEO, SEO drives traffic, marketing converts traffic, AI scales everything.</p>
+        <div class="srv-hero-badges">
+          <div class="srv-badge"><span class="dot"></span>AI-Powered</div>
+          <div class="srv-badge"><span class="dot"></span>Data-Driven</div>
+          <div class="srv-badge"><span class="dot"></span>Results-First</div>
+          <div class="srv-badge"><span class="dot"></span>Full-Service</div>
+          <div class="srv-badge"><span class="dot"></span>Transparent Reporting</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 1: AI Agency ── -->
+  <section class="service-detail" id="ai">
+    <div class="container">
+      <div class="sd-grid">
+        <div class="sd-media reveal-left">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-ai.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">🤖</div>
+            <div class="sdf-text">
+              <span class="sdf-num">60%</span>
+              <span class="sdf-label">Avg. time saved</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-right">
+          <div class="sd-number">Service 01</div>
+          <h2 class="sd-title">AI Agency<br><span>Solutions</span></h2>
+          <p class="sd-desc">We design and deploy intelligent systems that work 24/7 — from custom chatbots and AI-driven customer support to automated sales pipelines and workflow orchestration. Our solutions don't just save time; they create competitive moats.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Custom GPT chatbots</div>
+            <div class="sd-feat">Workflow automation (n8n / Zapier)</div>
+            <div class="sd-feat">AI content generation pipelines</div>
+            <div class="sd-feat">Lead qualification bots</div>
+            <div class="sd-feat">Predictive analytics dashboards</div>
+            <div class="sd-feat">CRM AI integrations</div>
+            <div class="sd-feat">Auto-reporting systems</div>
+            <div class="sd-feat">Voice AI agents</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Start AI Project →</a>
+            <a href="portfolio.html" class="btn btn-outline">View AI Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 2: Web Dev ── -->
+  <section class="service-detail" id="web">
+    <div class="container">
+      <div class="sd-grid reverse">
+        <div class="sd-media reveal-right">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-web.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">⚡</div>
+            <div class="sdf-text">
+              <span class="sdf-num">98</span>
+              <span class="sdf-label">PageSpeed score</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-left">
+          <div class="sd-number">Service 02</div>
+          <h2 class="sd-title">Web<br><span>Development</span></h2>
+          <p class="sd-desc">We craft high-performance websites and web applications that load in under 1 second, rank on Google, and convert visitors into customers. From marketing sites to complex SaaS platforms — built with modern, scalable tech.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Custom website design</div>
+            <div class="sd-feat">React / Next.js development</div>
+            <div class="sd-feat">E-commerce (Shopify / WooCommerce)</div>
+            <div class="sd-feat">CMS integration (Sanity, Contentful)</div>
+            <div class="sd-feat">Landing page optimization</div>
+            <div class="sd-feat">API & backend development</div>
+            <div class="sd-feat">Core Web Vitals optimization</div>
+            <div class="sd-feat">Accessibility (WCAG 2.2)</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Start Web Project →</a>
+            <a href="portfolio.html" class="btn btn-outline">View Web Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 3: Digital Marketing ── -->
+  <section class="service-detail" id="marketing">
+    <div class="container">
+      <div class="sd-grid">
+        <div class="sd-media reveal-left">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-marketing.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">📈</div>
+            <div class="sdf-text">
+              <span class="sdf-num">4.2×</span>
+              <span class="sdf-label">Average ROAS</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-right">
+          <div class="sd-number">Service 03</div>
+          <h2 class="sd-title">Digital<br><span>Marketing</span></h2>
+          <p class="sd-desc">Data-first, full-funnel marketing campaigns that generate qualified leads and revenue — not just impressions. We run Google, Meta, and programmatic ads alongside email sequences that convert at every stage of the buyer journey.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Google Search & Display Ads</div>
+            <div class="sd-feat">Meta / Instagram Ads</div>
+            <div class="sd-feat">Email marketing (Klaviyo)</div>
+            <div class="sd-feat">Conversion rate optimization</div>
+            <div class="sd-feat">Marketing funnel design</div>
+            <div class="sd-feat">Retargeting campaigns</div>
+            <div class="sd-feat">TikTok & YouTube Ads</div>
+            <div class="sd-feat">Analytics & attribution</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Launch Campaign →</a>
+            <a href="portfolio.html" class="btn btn-outline">Marketing Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 4: Social Media ── -->
+  <section class="service-detail" id="social">
+    <div class="container">
+      <div class="sd-grid reverse">
+        <div class="sd-media reveal-right">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-social.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">📱</div>
+            <div class="sdf-text">
+              <span class="sdf-num">280%</span>
+              <span class="sdf-label">Avg. follower growth</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-left">
+          <div class="sd-number">Service 04</div>
+          <h2 class="sd-title">Social Media<br><span>Management</span></h2>
+          <p class="sd-desc">We build real, engaged audiences on platforms that matter to your business. AI-assisted content creation, strategic posting schedules, and active community management that turns followers into brand advocates.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Instagram & TikTok strategy</div>
+            <div class="sd-feat">LinkedIn B2B growth</div>
+            <div class="sd-feat">AI-assisted content creation</div>
+            <div class="sd-feat">Content calendar management</div>
+            <div class="sd-feat">Community management</div>
+            <div class="sd-feat">Influencer collaboration</div>
+            <div class="sd-feat">Reel & short-form video</div>
+            <div class="sd-feat">Monthly analytics reports</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Grow My Social →</a>
+            <a href="portfolio.html" class="btn btn-outline">Social Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 5: SEO ── -->
+  <section class="service-detail" id="seo">
+    <div class="container">
+      <div class="sd-grid">
+        <div class="sd-media reveal-left">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-seo.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">🔍</div>
+            <div class="sdf-text">
+              <span class="sdf-num">#1</span>
+              <span class="sdf-label">Google rankings</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-right">
+          <div class="sd-number">Service 05</div>
+          <h2 class="sd-title">SEO<br><span>Optimization</span></h2>
+          <p class="sd-desc">Rank for the keywords that actually drive revenue. Our AI-powered SEO audits uncover every technical gap, our content team builds topical authority, and our link-building campaigns earn the domain trust that locks in top positions.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Full technical SEO audit</div>
+            <div class="sd-feat">AI keyword research</div>
+            <div class="sd-feat">On-page optimization</div>
+            <div class="sd-feat">Content strategy & writing</div>
+            <div class="sd-feat">Link building & outreach</div>
+            <div class="sd-feat">Local SEO & Google Business</div>
+            <div class="sd-feat">Core Web Vitals fixes</div>
+            <div class="sd-feat">Monthly ranking reports</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Rank #1 Now →</a>
+            <a href="portfolio.html" class="btn btn-outline">SEO Results</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service 6: Branding ── -->
+  <section class="service-detail" id="branding">
+    <div class="container">
+      <div class="sd-grid reverse">
+        <div class="sd-media reveal-right">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/service-branding.mp4" type="video/mp4">
+          </video>
+          <div class="sd-media-overlay"></div>
+          <div class="sd-badge-float">
+            <div class="sdf-icon">🎨</div>
+            <div class="sdf-text">
+              <span class="sdf-num">100%</span>
+              <span class="sdf-label">Custom, never templated</span>
+            </div>
+          </div>
+        </div>
+        <div class="sd-content reveal-left">
+          <div class="sd-number">Service 06</div>
+          <h2 class="sd-title">Branding<br><span>& Design</span></h2>
+          <p class="sd-desc">Your brand is your first impression — and we make it unforgettable. From strategic brand positioning to logo systems, UI/UX design, and full visual identity kits that ensure you look premium across every touchpoint.</p>
+          <div class="sd-features">
+            <div class="sd-feat">Brand strategy & positioning</div>
+            <div class="sd-feat">Logo & identity systems</div>
+            <div class="sd-feat">UI/UX design (Figma)</div>
+            <div class="sd-feat">Brand guidelines document</div>
+            <div class="sd-feat">Social media templates</div>
+            <div class="sd-feat">Pitch deck & presentations</div>
+            <div class="sd-feat">Print & packaging design</div>
+            <div class="sd-feat">Motion & animation design</div>
+          </div>
+          <div class="sd-actions">
+            <a href="contact.html" class="btn btn-primary magnetic">Build My Brand →</a>
+            <a href="portfolio.html" class="btn btn-outline">Branding Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mini CTA ── -->
+  <section class="services-mini-cta">
+    <div class="container">
+      <div class="smc-inner reveal">
+        <h2 class="smc-title">Not sure which service<br>you <span>need?</span></h2>
+        <p class="smc-sub">Book a free 30-minute strategy call. We'll assess your business and tell you exactly where we can create the most impact — no hard sell.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg magnetic">Book Free Call →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+        <p>AI-powered digital agency delivering intelligent solutions for businesses ready to lead their market.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="#ai">AI Agency</a></li><li><a href="#web">Web Development</a></li>
+        <li><a href="#marketing">Digital Marketing</a></li><li><a href="#social">Social Media</a></li>
+        <li><a href="#seo">SEO</a></li><li><a href="#branding">Branding</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li><li><a href="#">YouTube</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MindSmartAI. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function anim(){dot.style.left=mx+'px';dot.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40));
+  const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+  hamburger.addEventListener('click',()=>mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  document.querySelectorAll('.btn.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*0.3}px,${y*0.5}px) scale(1.04)`;});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — MindSmartAI</title>
+  <meta name="description" content="Real results from real businesses. Explore MindSmartAI's case studies across AI, web development, marketing, SEO, social media, and branding." />
+  <meta property="og:title" content="Portfolio — MindSmartAI" />
+  <meta property="og:description" content="Case studies that prove our work delivers measurable outcomes." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* Hero */
+    .port-hero {
+      position: relative; min-height: 70dvh;
+      display: flex; align-items: center; padding-top: 100px; overflow: hidden;
+    }
+    .port-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
+      color: var(--text); margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s both;
+    }
+    .port-hero-title span { color: var(--blue); }
+    .port-hero-sub {
+      font-size: 1.1rem; color: var(--muted); font-weight: 300; line-height: 1.75;
+      max-width: 520px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.45s both;
+    }
+    .port-hero-stats {
+      display: flex; gap: var(--xl); flex-wrap: wrap;
+      animation: fadeUp 0.9s var(--ease-out) 0.6s both;
+    }
+
+    /* Filter Tabs */
+    .filter-section { padding: var(--lg) 0 0; background: var(--bg2); }
+    .filter-tabs {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); padding-bottom: 0;
+    }
+    .filter-tab {
+      font-family: var(--font-body); font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); padding: 0.7rem 1.4rem; border-radius: var(--r-pill) var(--r-pill) 0 0;
+      border: 1px solid transparent; border-bottom: none;
+      cursor: pointer; transition: all 0.2s; background: transparent;
+      position: relative; bottom: -1px;
+    }
+    .filter-tab:hover { color: var(--text); background: var(--surface); }
+    .filter-tab.active {
+      color: var(--blue); background: var(--bg);
+      border-color: var(--border); font-weight: 600;
+    }
+
+    /* Case Studies Grid */
+    .cases-section { padding: var(--xl) 0 var(--2xl); background: var(--bg2); }
+    .cases-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+      display: flex; flex-direction: column;
+    }
+    .case-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .case-card.featured { grid-column: span 2; }
+    .cc-media {
+      position: relative; overflow: hidden;
+      aspect-ratio: 16/9; background: var(--blue-lt);
+    }
+    .case-card.featured .cc-media { aspect-ratio: 2/1; }
+    .cc-media video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
+    .case-card:hover .cc-media video { opacity: 1; }
+    .cc-media-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, var(--blue-lt) 0%, rgba(26,108,255,0.15) 100%);
+      transition: opacity 0.4s;
+    }
+    .case-card:hover .cc-media-bg { opacity: 0; }
+    .cc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,18,38,0.6) 100%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .case-card:hover .cc-overlay { opacity: 1; }
+    .cc-hover-cta {
+      position: absolute; bottom: 1rem; left: 1rem;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s var(--ease-spring);
+    }
+    .case-card:hover .cc-hover-cta { opacity: 1; transform: translateY(0); }
+    .cc-hover-cta span {
+      background: #fff; color: var(--blue);
+      padding: 0.4rem 1rem; border-radius: var(--r-pill);
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    .cc-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; gap: 0.9rem; }
+    .cc-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .cc-title {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.02em; line-height: 1.25;
+    }
+    .case-card.featured .cc-title { font-size: 1.6rem; }
+    .cc-client { font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+    .cc-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+    .cc-results {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto;
+    }
+    .cc-result { display: flex; flex-direction: column; gap: 0.1rem; }
+    .ccr-num {
+      font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+      color: var(--blue); line-height: 1; letter-spacing: -0.03em;
+    }
+    .ccr-label { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+
+    /* Featured Project Full Width */
+    .featured-section { padding: var(--2xl) 0; }
+    .featured-wrap {
+      background: var(--text); border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow-lg);
+    }
+    .fw-media { position: relative; min-height: 500px; }
+    .fw-media video { width: 100%; height: 100%; object-fit: cover; }
+    .fw-media-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 60%, rgba(13,18,38,0.4) 100%);
+    }
+    .fw-content {
+      padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+    }
+    .fw-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase; }
+    .fw-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      font-weight: 800; color: #fff; letter-spacing: -0.03em; line-height: 1.1;
+    }
+    .fw-desc { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300; }
+    .fw-results { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .fwr-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .fwr-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .fwr-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+    /* Results Stats Bar */
+    .results-bar { padding: var(--xl) 0; background: var(--blue); }
+    .results-bar-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      text-align: center;
+    }
+    .rb-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .rb-num {
+      font-family: var(--font-display); font-size: 2.8rem; font-weight: 800;
+      color: #fff; line-height: 1; letter-spacing: -0.04em;
+    }
+    .rb-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+
+    /* Portfolio CTA */
+    .port-cta { padding: var(--xl) 0; text-align: center; }
+
+    @media (max-width: 1100px) {
+      .cases-grid { grid-template-columns: 1fr 1fr; }
+      .case-card.featured { grid-column: span 2; }
+      .featured-wrap { grid-template-columns: 1fr; }
+      .fw-media { min-height: 300px; }
+    }
+    @media (max-width: 768px) {
+      .cases-grid { grid-template-columns: 1fr; }
+      .case-card.featured { grid-column: span 1; }
+      .results-bar-inner { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="about.html">About</a><a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero ── -->
+  <section class="port-hero">
+    <div class="video-bg-wrap">
+      <video autoplay muted loop playsinline preload="metadata" class="bg-video">
+        <source src="videos/portfolio-hero.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="container section-content">
+      <div style="max-width:800px;">
+        <div class="section-label" style="animation:fadeUp 0.8s var(--ease-out) 0.15s both;display:inline-flex;">Case Studies</div>
+        <h1 class="port-hero-title">Proof That<br><span>Intelligence</span><br>Delivers.</h1>
+        <p class="port-hero-sub">Not testimonials — real numbers from real projects. Every case study below represents measurable, verified business results.</p>
+        <div class="port-hero-stats">
+          <div class="stat-item"><div class="stat-num">150<span>+</span></div><div class="stat-label">Projects Completed</div></div>
+          <div class="stat-item"><div class="stat-num">320<span>%</span></div><div class="stat-label">Avg. Traffic Lift</div></div>
+          <div class="stat-item"><div class="stat-num">4.2<span>×</span></div><div class="stat-label">Avg. ROI</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Filter Tabs ── -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">All Work</button>
+        <button class="filter-tab" data-filter="ai">AI Agency</button>
+        <button class="filter-tab" data-filter="web">Web Dev</button>
+        <button class="filter-tab" data-filter="marketing">Marketing</button>
+        <button class="filter-tab" data-filter="seo">SEO</button>
+        <button class="filter-tab" data-filter="social">Social Media</button>
+        <button class="filter-tab" data-filter="branding">Branding</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Case Studies Grid ── -->
+  <section class="cases-section">
+    <div class="container">
+      <div class="cases-grid" id="casesGrid">
+
+        <!-- Case 1: Featured -->
+        <div class="case-card featured reveal" data-category="ai web">
+          <div class="cc-media">
+            <div class="cc-media-bg">🤖</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">AI Agency</span><span class="tag">Web Dev</span><span class="tag">Automation</span></div>
+            <div class="cc-title">End-to-End AI Transformation for NovaTech Solutions</div>
+            <div class="cc-client">NovaTech Solutions · Dubai, UAE</div>
+            <div class="cc-desc">Rebuilt NovaTech's entire digital infrastructure — new website, custom AI chatbot handling 1,200 support queries/day, and automated lead qualification pipeline that tripled qualified leads in 90 days.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">3×</div><div class="ccr-label">Inbound leads</div></div>
+              <div class="cc-result"><div class="ccr-num">1,200</div><div class="ccr-label">Daily AI queries</div></div>
+              <div class="cc-result"><div class="ccr-num">60%</div><div class="ccr-label">Cost reduction</div></div>
+              <div class="cc-result"><div class="ccr-num">90</div><div class="ccr-label">Days to results</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="case-card reveal" data-category="seo" style="transition-delay:0.1s;">
+          <div class="cc-media">
+            <div class="cc-media-bg">🔍</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">SEO</span><span class="tag">Content</span></div>
+            <div class="cc-title">Page 1 Rankings for 12 High-Value Keywords</div>
+            <div class="cc-client">EcoRetail Group · London, UK</div>
+            <div class="cc-desc">Full technical SEO overhaul, content hub strategy, and targeted link-building campaign that moved EcoRetail from page 5 obscurity to position 1 across their most valuable search terms.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">12</div><div class="ccr-label">Page #1 keywords</div></div>
+              <div class="cc-result"><div class="ccr-num">420%</div><div class="ccr-label">Organic traffic</div></div>
+              <div class="cc-result"><div class="ccr-num">4 mo</div><div class="ccr-label">Time to rank</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="case-card reveal" data-category="branding social" style="transition-delay:0.15s;">
+          <div class="cc-media">
+            <div class="cc-media-bg">🎨</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">Branding</span><span class="tag">Social Media</span></div>
+            <div class="cc-title">Brand Relaunch Drives 280% Social Growth</div>
+            <div class="cc-client">Luminary Apparel · New York, USA</div>
+            <div class="cc-desc">Complete brand identity redesign plus a 6-month social media strategy that transformed Luminary from a generic apparel brand to a premium lifestyle destination with a highly engaged community.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">280%</div><div class="ccr-label">Follower growth</div></div>
+              <div class="cc-result"><div class="ccr-num">2×</div><div class="ccr-label">Conversion rate</div></div>
+              <div class="cc-result"><div class="ccr-num">6 mo</div><div class="ccr-label">Campaign period</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 4 -->
+        <div class="case-card reveal" data-category="marketing" style="transition-delay:0.05s;">
+          <div class="cc-media">
+            <div class="cc-media-bg">📈</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">Digital Marketing</span><span class="tag">Google Ads</span></div>
+            <div class="cc-title">$1.2M Revenue in 6 Months from Google Ads</div>
+            <div class="cc-client">PeakPerform Fitness · Toronto, Canada</div>
+            <div class="cc-desc">Rebuilt a failing Google Ads account from scratch — new campaign structure, landing pages, and bidding strategy that achieved a 5.8× ROAS and generated over $1.2M in attributable revenue.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">5.8×</div><div class="ccr-label">ROAS achieved</div></div>
+              <div class="cc-result"><div class="ccr-num">$1.2M</div><div class="ccr-label">Revenue generated</div></div>
+              <div class="cc-result"><div class="ccr-num">6 mo</div><div class="ccr-label">Campaign period</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 5 -->
+        <div class="case-card reveal" data-category="web" style="transition-delay:0.1s;">
+          <div class="cc-media">
+            <div class="cc-media-bg">💻</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">Web Dev</span><span class="tag">E-commerce</span></div>
+            <div class="cc-title">Shopify Rebuild Increases Revenue 190%</div>
+            <div class="cc-client">Artisan Home Co. · Melbourne, Australia</div>
+            <div class="cc-desc">Rebuilt a slow, poorly converting Shopify store into a blazing-fast, conversion-optimized experience that dramatically improved user flow, mobile performance, and average order value.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">190%</div><div class="ccr-label">Revenue increase</div></div>
+              <div class="cc-result"><div class="ccr-num">98</div><div class="ccr-label">PageSpeed score</div></div>
+              <div class="cc-result"><div class="ccr-num">3.4×</div><div class="ccr-label">Conversion rate</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 6 -->
+        <div class="case-card reveal" data-category="ai" style="transition-delay:0.15s;">
+          <div class="cc-media">
+            <div class="cc-media-bg">⚡</div>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="videos/portfolio-result.mp4" type="video/mp4">
+            </video>
+            <div class="cc-overlay"></div>
+            <div class="cc-hover-cta"><span>View Case Study →</span></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-tags"><span class="tag">AI Agency</span><span class="tag">Automation</span></div>
+            <div class="cc-title">AI Workflow Saves 40hrs/Week for Law Firm</div>
+            <div class="cc-client">Hassan & Partners Law · Dubai, UAE</div>
+            <div class="cc-desc">Designed and deployed a suite of AI automation tools — document processing, client intake, and appointment scheduling — that freed 40+ attorney hours per week while improving client response times by 80%.</div>
+            <div class="cc-results">
+              <div class="cc-result"><div class="ccr-num">40h</div><div class="ccr-label">Saved per week</div></div>
+              <div class="cc-result"><div class="ccr-num">80%</div><div class="ccr-label">Faster responses</div></div>
+              <div class="cc-result"><div class="ccr-num">3 wk</div><div class="ccr-label">Implementation</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Project ── -->
+  <section class="featured-section">
+    <div class="container">
+      <div style="text-align:center; max-width:580px; margin:0 auto var(--lg);">
+        <div class="section-label">Spotlight</div>
+        <h2 class="section-title">Featured <span>Project</span></h2>
+      </div>
+      <div class="featured-wrap reveal">
+        <div class="fw-media">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;min-height:460px;">
+            <source src="videos/portfolio-result.mp4" type="video/mp4">
+          </video>
+          <div class="fw-media-overlay"></div>
+        </div>
+        <div class="fw-content">
+          <div class="fw-label">Full-Service Transformation · 2024</div>
+          <h3 class="fw-title">From Startup to Market Leader in 12 Months</h3>
+          <p class="fw-desc">NeuraFlow came to us as a promising SaaS startup with zero digital presence. We delivered a complete brand identity, marketing website, AI-powered onboarding chatbot, Google Ads launch, and SEO foundation — resulting in 800 paying users and $2.4M ARR within 12 months.</p>
+          <div class="fw-results">
+            <div class="fwr-item"><div class="fwr-num">800</div><div class="fwr-label">Paying users</div></div>
+            <div class="fwr-item"><div class="fwr-num">$2.4M</div><div class="fwr-label">ARR in 12 months</div></div>
+            <div class="fwr-item"><div class="fwr-num">6</div><div class="fwr-label">Services deployed</div></div>
+          </div>
+          <a href="contact.html" class="btn btn-primary magnetic" style="margin-top:0.5rem;">Start Your Story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Results Stats Bar ── -->
+  <section class="results-bar">
+    <div class="container">
+      <div class="results-bar-inner">
+        <div class="rb-item reveal"><div class="rb-num">150+</div><div class="rb-label">Projects Delivered</div></div>
+        <div class="rb-item reveal" style="transition-delay:0.1s;"><div class="rb-num">$18M+</div><div class="rb-label">Revenue Generated for Clients</div></div>
+        <div class="rb-item reveal" style="transition-delay:0.2s;"><div class="rb-num">320%</div><div class="rb-label">Average Traffic Increase</div></div>
+        <div class="rb-item reveal" style="transition-delay:0.3s;"><div class="rb-num">98%</div><div class="rb-label">Client Retention Rate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="port-cta">
+    <div class="container">
+      <div style="max-width:680px; margin:0 auto;" class="reveal">
+        <div class="section-label" style="display:table; margin:0 auto 1.5rem;">Your Turn</div>
+        <h2 class="section-title" style="text-align:center;">Ready to Become<br>Our Next <span>Case Study?</span></h2>
+        <p class="section-sub" style="text-align:center; margin:0 auto 2.5rem;">Book a free strategy call and let's map out exactly how we'd grow your business.</p>
+        <div style="display:flex; align-items:center; justify-content:center; gap:1.2rem; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary btn-lg magnetic">Book Free Strategy Call →</a>
+          <a href="services.html" class="btn btn-outline btn-lg">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+        <p>AI-powered digital agency delivering intelligent solutions for businesses ready to lead their market.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="services.html#ai">AI Agency</a></li><li><a href="services.html#web">Web Development</a></li>
+        <li><a href="services.html#marketing">Digital Marketing</a></li><li><a href="services.html#seo">SEO</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li><li><a href="#">YouTube</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MindSmartAI. All rights reserved.</p>
+      <div class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function anim(){dot.style.left=mx+'px';dot.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40));
+  const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+  hamburger.addEventListener('click',()=>mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  document.querySelectorAll('.btn.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*0.3}px,${y*0.5}px) scale(1.04)`;});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+
+  // Filter tabs
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.case-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      cards.forEach(card => {
+        const cats = card.dataset.category || '';
+        const show = filter === 'all' || cats.includes(filter);
+        card.style.display = show ? '' : 'none';
+        if (show) card.classList.remove('case-card-hidden');
+      });
+    });
+  });
+</script>
+</body>
+</html>

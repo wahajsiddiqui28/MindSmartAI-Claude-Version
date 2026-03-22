@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MindSmartAI</title>
+  <meta name="description" content="Meet the MindSmartAI team. Our mission, story, values, and the people behind the results." />
+  <meta property="og:title" content="About — MindSmartAI" />
+  <meta property="og:description" content="Built by strategists, engineers, and creatives obsessed with measurable outcomes." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── About page styles ────────────────────────────── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+
+    /* Hero */
+    .about-hero {
+      position: relative; min-height: 80dvh;
+      display: flex; align-items: center; padding-top: 100px; overflow: hidden;
+    }
+    .about-hero-content { max-width: 820px; }
+    .about-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
+      color: var(--text); margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s both;
+    }
+    .about-hero-title span { color: var(--blue); }
+    .about-hero-sub {
+      font-size: 1.15rem; color: var(--muted); font-weight: 300; line-height: 1.75;
+      max-width: 580px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.45s both;
+    }
+    .about-hero-stats {
+      display: flex; gap: var(--xl); flex-wrap: wrap;
+      animation: fadeUp 0.9s var(--ease-out) 0.6s both;
+    }
+
+    /* Mission / Story */
+    .mission-section { padding: var(--2xl) 0; background: var(--bg2); }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--xl); align-items: center; }
+    .mission-video {
+      position: relative; border-radius: 20px; overflow: hidden;
+      aspect-ratio: 9/16; box-shadow: var(--shadow-lg); max-height: 580px;
+    }
+    .mission-video video { width: 100%; height: 100%; object-fit: cover; }
+    .mission-video-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(13,18,38,0.65) 100%);
+    }
+    .mission-video-label {
+      position: absolute; bottom: 2rem; left: 1.5rem; right: 1.5rem;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: var(--r-card);
+      padding: 1.2rem 1.4rem;
+    }
+    .mvl-quote {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+      color: #fff; line-height: 1.4; margin-bottom: 0.5rem;
+    }
+    .mvl-attr { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+    .mission-content { display: flex; flex-direction: column; gap: 1.8rem; }
+    .mission-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em; color: var(--text); line-height: 1.1;
+    }
+    .mission-title span { color: var(--blue); }
+    .mission-body { font-size: 1rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+    .mission-body + .mission-body { margin-top: -0.8rem; }
+    .milestone-list { display: flex; flex-direction: column; gap: 1rem; }
+    .milestone {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.2rem 1.4rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-card);
+    }
+    .ms-year {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      color: var(--blue); background: var(--blue-lt); padding: 0.25rem 0.6rem;
+      border-radius: var(--r-inner); flex-shrink: 0; margin-top: 2px;
+    }
+    .ms-text { font-size: 0.9rem; color: var(--text); font-weight: 500; line-height: 1.5; }
+    .ms-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Team */
+    .team-section { padding: var(--2xl) 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: var(--xl); }
+    .team-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .team-card:nth-child(even) { margin-top: 1.5rem; }
+    .tc-avatar {
+      aspect-ratio: 4/3; background: var(--blue-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--blue);
+      position: relative; overflow: hidden;
+    }
+    .tc-avatar::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--blue-lt) 0%, rgba(26,108,255,0.25) 100%);
+    }
+    .tc-avatar span { position: relative; z-index: 1; }
+    .tc-body { padding: 1.4rem; }
+    .tc-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+    .tc-role { font-size: 0.78rem; color: var(--blue); font-weight: 500; font-family: var(--font-mono); letter-spacing: 0.04em; margin-bottom: 0.7rem; }
+    .tc-bio { font-size: 0.82rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+    /* Metrics */
+    .metrics-section { padding: var(--2xl) 0; background: var(--text); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: var(--xl); }
+    .metric-box { text-align: center; padding: 2rem 1.5rem; }
+    .mb-num {
+      font-family: var(--font-display); font-size: 3.5rem; font-weight: 800;
+      color: #fff; line-height: 1; letter-spacing: -0.05em; margin-bottom: 0.5rem;
+    }
+    .mb-num span { color: var(--blue); }
+    .mb-label { font-size: 0.9rem; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+    /* Values */
+    .values-section { padding: var(--2xl) 0; background: var(--bg2); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: var(--xl); }
+    .value-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 2.2rem;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .vc-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .vc-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; letter-spacing: -0.02em; }
+    .vc-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+    /* About CTA */
+    .about-cta { padding: var(--xl) 0; text-align: center; }
+    .about-cta-inner { max-width: 680px; margin: 0 auto; }
+    .about-cta-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; color: var(--text); letter-spacing: -0.04em; margin-bottom: 1rem; line-height: 1.1;
+    }
+    .about-cta-title span { color: var(--blue); }
+
+    @media (max-width: 1100px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-card:nth-child(even) { margin-top: 0; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .mission-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="about.html">About</a><a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero ── -->
+  <section class="about-hero">
+    <div class="video-bg-wrap">
+      <video autoplay muted loop playsinline preload="metadata" class="bg-video">
+        <source src="videos/about-hero.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="container section-content">
+      <div class="about-hero-content">
+        <div class="section-label" style="animation:fadeUp 0.8s var(--ease-out) 0.15s both;display:inline-flex;">Our Story</div>
+        <h1 class="about-hero-title">Built by People<br>Who <span>Obsess</span><br>Over Results.</h1>
+        <p class="about-hero-sub">MindSmartAI was founded on one conviction: that AI, applied with precision, gives ambitious businesses an unfair advantage. We exist to be that advantage.</p>
+        <div class="about-hero-stats">
+          <div class="stat-item"><div class="stat-num">2021<span></span></div><div class="stat-label">Founded</div></div>
+          <div class="stat-item"><div class="stat-num">18<span>+</span></div><div class="stat-label">Team Members</div></div>
+          <div class="stat-item"><div class="stat-num">12<span></span></div><div class="stat-label">Countries Served</div></div>
+          <div class="stat-item"><div class="stat-num">150<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mission / Story ── -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="mission-video reveal-left">
+          <video autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+            <source src="videos/about-story.mp4" type="video/mp4">
+          </video>
+          <div class="mission-video-overlay"></div>
+          <div class="mission-video-label">
+            <div class="mvl-quote">"Intelligence applied with purpose — that's the only kind that matters."</div>
+            <div class="mvl-attr">— Fahad Ahmed, Founder & CEO</div>
+          </div>
+        </div>
+        <div class="mission-content reveal-right">
+          <div class="section-label">Mission & Story</div>
+          <h2 class="mission-title">Why We <span>Exist</span></h2>
+          <p class="mission-body">In 2021, we watched too many talented businesses lose to inferior competitors simply because they lacked the digital firepower. Agencies were slow, opaque, and obsessed with vanity metrics. AI tools were emerging but no one was applying them with strategic depth.</p>
+          <p class="mission-body">So we built MindSmartAI — a team of strategists, engineers, and creatives who combine AI capabilities with genuine marketing expertise to deliver outcomes that change businesses. Not just deliverables. Outcomes.</p>
+          <div class="milestone-list">
+            <div class="milestone">
+              <div class="ms-year">2021</div>
+              <div>
+                <div class="ms-text">Founded in Dubai — first 10 clients in 90 days</div>
+                <div class="ms-sub">Started with web & branding, rapid word-of-mouth growth</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="ms-year">2022</div>
+              <div>
+                <div class="ms-text">Launched AI division — first automation clients</div>
+                <div class="ms-sub">Expanded to digital marketing and SEO verticals</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="ms-year">2023</div>
+              <div>
+                <div class="ms-text">50+ clients across 8 countries, team grew to 12</div>
+                <div class="ms-sub">Named Top 10 AI Agency in MENA by TechCrunch Arabia</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="ms-year">2024</div>
+              <div>
+                <div class="ms-text">150+ projects, 18-person team, 12 countries</div>
+                <div class="ms-sub">Launched proprietary AI reporting dashboard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Team ── -->
+  <section class="team-section">
+    <div class="container">
+      <div style="text-align:center; max-width:600px; margin:0 auto;">
+        <div class="section-label">The Team</div>
+        <h2 class="section-title">People Behind<br><span>The Results</span></h2>
+        <p class="section-sub" style="margin:0 auto;">A global team of strategists, engineers, designers, and marketers united by one obsession — making your business win.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="tc-avatar"><span>FA</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Fahad Ahmed</div>
+            <div class="tc-role">Founder & CEO</div>
+            <div class="tc-bio">10+ years in digital strategy and AI. Built and scaled 3 startups before founding MindSmartAI. Passionate about the intersection of intelligence and design.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.1s;">
+          <div class="tc-avatar"><span>SR</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Sara Rashid</div>
+            <div class="tc-role">Head of AI & Automation</div>
+            <div class="tc-bio">Former ML engineer at Google. Architected AI systems for Fortune 500 clients. Leads our automation and intelligent workflow practice.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.15s;">
+          <div class="tc-avatar"><span>JK</span></div>
+          <div class="tc-body">
+            <div class="tc-name">James Kowalski</div>
+            <div class="tc-role">Lead Web Engineer</div>
+            <div class="tc-bio">Full-stack engineer with 8 years of building high-performance web products. Obsessed with Core Web Vitals and conversion optimization.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.2s;">
+          <div class="tc-avatar"><span>LP</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Layla Patel</div>
+            <div class="tc-role">Creative Director</div>
+            <div class="tc-bio">Award-winning designer with background in brand strategy. Believes that great design is invisible — it just makes people feel something.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.1s;">
+          <div class="tc-avatar"><span>MO</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Marco Oliveira</div>
+            <div class="tc-role">Head of Performance Marketing</div>
+            <div class="tc-bio">Managed $15M+ in ad spend across Google, Meta, and programmatic channels. Specializes in attribution modeling and ROAS optimization.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.15s;">
+          <div class="tc-avatar"><span>NK</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Nadia Khan</div>
+            <div class="tc-role">SEO & Content Lead</div>
+            <div class="tc-bio">Built organic traffic engines from scratch for 60+ businesses. Data-driven content strategist who turns blog posts into revenue machines.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.2s;">
+          <div class="tc-avatar"><span>TS</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Tyler Shen</div>
+            <div class="tc-role">Social Media Strategist</div>
+            <div class="tc-bio">Grew 20+ brand accounts to 100K+ followers. Understands platform algorithms at a level that consistently delivers organic reach others can't match.</div>
+          </div>
+        </div>
+        <div class="team-card reveal" style="transition-delay:0.25s;">
+          <div class="tc-avatar"><span>AA</span></div>
+          <div class="tc-body">
+            <div class="tc-name">Amir Al-Hassan</div>
+            <div class="tc-role">Client Success Director</div>
+            <div class="tc-bio">Ensures every client relationship is built on transparency and trust. Your direct line to results, strategy, and honest reporting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Metrics ── -->
+  <section class="metrics-section">
+    <div class="container">
+      <div style="text-align:center; max-width:540px; margin:0 auto;">
+        <div class="section-label" style="background:rgba(26,108,255,0.2); color:var(--blue);">By the Numbers</div>
+        <h2 class="section-title" style="color:#fff; margin-top:0.8rem;">Numbers That<br><span>Define Us</span></h2>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box reveal">
+          <div class="mb-num">150<span>+</span></div>
+          <div class="mb-label">Projects Delivered</div>
+        </div>
+        <div class="metric-box reveal" style="transition-delay:0.1s;">
+          <div class="mb-num">98<span>%</span></div>
+          <div class="mb-label">Client Retention Rate</div>
+        </div>
+        <div class="metric-box reveal" style="transition-delay:0.2s;">
+          <div class="mb-num">4.2<span>×</span></div>
+          <div class="mb-label">Average Client ROI</div>
+        </div>
+        <div class="metric-box reveal" style="transition-delay:0.3s;">
+          <div class="mb-num">12<span></span></div>
+          <div class="mb-label">Countries Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Values ── -->
+  <section class="values-section">
+    <div class="container">
+      <div style="text-align:center; max-width:580px; margin:0 auto;">
+        <div class="section-label">Our Values</div>
+        <h2 class="section-title">What We <span>Stand For</span></h2>
+        <p class="section-sub" style="margin:0 auto;">These aren't wall posters. They're the principles that guide every decision we make for our clients and ourselves.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="vc-icon">🎯</div>
+          <div class="vc-title">Outcomes Over Outputs</div>
+          <div class="vc-desc">We don't celebrate deliverables — we celebrate results. Every action we take is tied to a business metric that actually matters to you.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.1s;">
+          <div class="vc-icon">🔍</div>
+          <div class="vc-title">Radical Transparency</div>
+          <div class="vc-desc">No smoke and mirrors, no inflated metrics. You see everything — the wins, the tests that didn't work, and the honest path forward.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.2s;">
+          <div class="vc-icon">⚡</div>
+          <div class="vc-title">Speed as Strategy</div>
+          <div class="vc-desc">In digital, speed is a competitive advantage. We move fast, iterate faster, and never let bureaucracy stand between you and momentum.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.05s;">
+          <div class="vc-icon">🤝</div>
+          <div class="vc-title">Partnership, Not Vendor</div>
+          <div class="vc-desc">We invest in your success the way a co-founder would. Your goals become our goals — because your growth is the only measure of ours.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.15s;">
+          <div class="vc-icon">🧠</div>
+          <div class="vc-title">Intelligence in Everything</div>
+          <div class="vc-desc">We apply AI not for its own sake, but where it creates genuine leverage — cutting time, improving precision, and scaling what's working.</div>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.25s;">
+          <div class="vc-icon">🌍</div>
+          <div class="vc-title">Global Perspective</div>
+          <div class="vc-desc">A 12-country client base means we see patterns across markets, industries, and cultures that give our strategies a distinct competitive edge.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="about-cta">
+    <div class="container">
+      <div class="about-cta-inner reveal">
+        <div class="section-label" style="display:table; margin:0 auto 1.5rem;">Work With Us</div>
+        <h2 class="about-cta-title">Ready to Build<br>Something <span>Exceptional?</span></h2>
+        <p class="section-sub" style="margin:0 auto 2rem;">Join 150+ businesses that chose MindSmartAI to lead their digital transformation.</p>
+        <div style="display:flex; align-items:center; justify-content:center; gap:1.2rem; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary btn-lg magnetic">Start a Project →</a>
+          <a href="portfolio.html" class="btn btn-outline btn-lg">See Our Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+        <p>AI-powered digital agency delivering intelligent solutions for businesses ready to lead their market.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="services.html#ai">AI Agency</a></li><li><a href="services.html#web">Web Development</a></li>
+        <li><a href="services.html#marketing">Digital Marketing</a></li><li><a href="services.html#seo">SEO</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li><li><a href="#">YouTube</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MindSmartAI. All rights reserved.</p>
+      <div class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function anim(){dot.style.left=mx+'px';dot.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40));
+  const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+  hamburger.addEventListener('click',()=>mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  document.querySelectorAll('.btn.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*0.3}px,${y*0.5}px) scale(1.04)`;});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+</script>
+</body>
+</html>

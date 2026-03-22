@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — MindSmartAI</title>
+  <meta name="description" content="Get in touch with MindSmartAI. Book a free strategy call, send us a message, or explore our FAQ." />
+  <meta property="og:title" content="Contact — MindSmartAI" />
+  <meta property="og:description" content="Let's build something extraordinary together." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* Hero */
+    .contact-hero {
+      position: relative; min-height: 65dvh;
+      display: flex; align-items: center; padding-top: 100px; overflow: hidden;
+    }
+    .contact-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
+      color: var(--text); margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s both;
+    }
+    .contact-hero-title span { color: var(--blue); }
+    .contact-hero-sub {
+      font-size: 1.1rem; color: var(--muted); font-weight: 300; line-height: 1.75;
+      max-width: 500px; animation: fadeUp 0.9s var(--ease-out) 0.45s both;
+    }
+
+    /* Contact Section */
+    .contact-section { padding: var(--2xl) 0; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--xl); align-items: start;
+    }
+
+    /* Left side info */
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-info-title {
+      font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+      color: var(--text); letter-spacing: -0.03em; line-height: 1.2;
+    }
+    .contact-info-title span { color: var(--blue); }
+    .contact-info-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.75; font-weight: 300; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .cd-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 1.4rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-card);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cd-item:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+    .cd-icon {
+      width: 42px; height: 42px; border-radius: var(--r-icon);
+      background: var(--blue-lt); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cd-label { font-size: 0.72rem; color: var(--muted); font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .cd-value { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+
+    .social-links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-pill); padding: 0.5rem 1.1rem;
+      font-size: 0.82rem; font-weight: 500; color: var(--muted);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .social-link:hover { background: var(--blue-lt); color: var(--blue); border-color: var(--blue); }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.8rem; box-shadow: var(--shadow-lg);
+    }
+    .form-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+    .form-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text); letter-spacing: 0.01em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--r-inner); padding: 0.85rem 1rem;
+      font-family: var(--font-body); font-size: 0.92rem; color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none; width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,108,255,0.1);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7899' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+    .form-submit { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .form-note { font-size: 0.78rem; color: var(--muted); }
+
+    .form-success {
+      display: none; text-align: center; padding: 2rem;
+    }
+    .form-success .fs-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success .fs-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
+    .form-success .fs-sub { font-size: 0.92rem; color: var(--muted); }
+
+    /* Booking Section */
+    .booking-section { padding: var(--xl) 0; background: var(--bg2); }
+    .booking-inner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 3rem; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--xl); align-items: center;
+    }
+    .booking-text { display: flex; flex-direction: column; gap: 1.2rem; }
+    .booking-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; line-height: 1.15; }
+    .booking-title span { color: var(--blue); }
+    .booking-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+    .booking-perks { display: flex; flex-direction: column; gap: 0.6rem; }
+    .booking-perk { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text); font-weight: 500; }
+    .booking-perk::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+
+    /* Calendly placeholder */
+    .calendly-placeholder {
+      background: var(--bg); border: 1.5px dashed var(--border);
+      border-radius: var(--r-card); min-height: 380px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; text-align: center; padding: 2rem;
+    }
+    .cp-icon { font-size: 2.5rem; }
+    .cp-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .cp-sub { font-size: 0.85rem; color: var(--muted); max-width: 280px; line-height: 1.6; }
+
+    /* FAQ */
+    .faq-section { padding: var(--2xl) 0; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--xl); align-items: start; }
+    .faq-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: var(--lg); }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); overflow: hidden;
+    }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.3rem 1.6rem; cursor: pointer;
+      font-weight: 600; font-size: 0.95rem; color: var(--text);
+      transition: color 0.2s; user-select: none;
+    }
+    .faq-question:hover { color: var(--blue); }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--blue-lt); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--blue); flex-shrink: 0;
+      transition: transform 0.3s var(--ease-spring), background 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s var(--ease-out), padding 0.3s;
+      font-size: 0.9rem; color: var(--muted); line-height: 1.75; font-weight: 300;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.6rem 1.4rem; }
+
+    /* Office Info */
+    .office-section { padding: var(--xl) 0; background: var(--bg2); }
+    .office-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: var(--lg); }
+    .office-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 2rem;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+    }
+    .office-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .oc-flag { font-size: 2rem; margin-bottom: 0.8rem; }
+    .oc-city { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+    .oc-address { font-size: 0.85rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+    .oc-tag { margin-top: 0.8rem; }
+
+    @media (max-width: 1100px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .booking-inner { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .office-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .office-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="nav-cta active">Get Started</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="about.html">About</a><a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero ── -->
+  <section class="contact-hero">
+    <div class="video-bg-wrap">
+      <video autoplay muted loop playsinline preload="metadata" class="bg-video">
+        <source src="videos/contact-hero.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="container section-content">
+      <div style="max-width:760px;">
+        <div class="section-label" style="animation:fadeUp 0.8s var(--ease-out) 0.15s both;display:inline-flex;">Let's Talk</div>
+        <h1 class="contact-hero-title">Ready to Build<br>Something <span>Exceptional?</span></h1>
+        <p class="contact-hero-sub">Tell us about your project and we'll get back to you within 24 hours with a tailored plan — no generic proposals, no hard sell.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Form + Info ── -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="contact-info reveal-left">
+          <div>
+            <div class="section-label">Get In Touch</div>
+            <h2 class="contact-info-title">We Respond<br>Within <span>24 Hours</span></h2>
+            <p class="contact-info-desc" style="margin-top:1rem;">Whether you have a project in mind, a question about our services, or just want to explore possibilities — we're here and we move fast.</p>
+          </div>
+
+          <div class="contact-details">
+            <div class="cd-item">
+              <div class="cd-icon">📧</div>
+              <div>
+                <div class="cd-label">Email</div>
+                <div class="cd-value">hello@mindsmartai.com</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">📞</div>
+              <div>
+                <div class="cd-label">Phone / WhatsApp</div>
+                <div class="cd-value">+971 50 123 4567</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">📍</div>
+              <div>
+                <div class="cd-label">Headquarters</div>
+                <div class="cd-value">Dubai Silicon Oasis, Dubai, UAE</div>
+              </div>
+            </div>
+            <div class="cd-item">
+              <div class="cd-icon">🕐</div>
+              <div>
+                <div class="cd-label">Business Hours</div>
+                <div class="cd-value">Mon–Fri, 9:00 AM – 6:00 PM GST</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;letter-spacing:0.04em;text-transform:uppercase;">Follow Us</p>
+            <div class="social-links">
+              <a href="#" class="social-link">💼 LinkedIn</a>
+              <a href="#" class="social-link">📸 Instagram</a>
+              <a href="#" class="social-link">🐦 Twitter / X</a>
+              <a href="#" class="social-link">▶️ YouTube</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-wrap reveal-right">
+          <div class="form-title">Send Us a Message</div>
+          <div class="form-sub">Fill in the details below and we'll respond with a personalized plan within 24 hours.</div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="company">Company / Website</label>
+              <input type="text" id="company" name="company" placeholder="Acme Inc. / acme.com" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service You're Interested In *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="ai">AI Agency Solutions</option>
+                <option value="web">Web Development</option>
+                <option value="marketing">Digital Marketing</option>
+                <option value="social">Social Media Management</option>
+                <option value="seo">SEO Optimization</option>
+                <option value="branding">Branding & Design</option>
+                <option value="multiple">Multiple Services</option>
+                <option value="other">Not Sure / Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget">Approximate Monthly Budget</label>
+              <select id="budget" name="budget">
+                <option value="" disabled selected>Select a range...</option>
+                <option value="<1k">Under $1,000</option>
+                <option value="1-3k">$1,000 – $3,000</option>
+                <option value="3-5k">$3,000 – $5,000</option>
+                <option value="5-10k">$5,000 – $10,000</option>
+                <option value="10k+">$10,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell Us About Your Project *</label>
+              <textarea id="message" name="message" placeholder="Describe your goals, challenges, timeline, and anything else that's relevant..." required></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary btn-lg magnetic" id="submitBtn">
+                Send Message →
+              </button>
+              <span class="form-note">🔒 Your info is safe. No spam, ever.</span>
+            </div>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="fs-icon">✅</div>
+            <div class="fs-title">Message Sent!</div>
+            <div class="fs-sub">We've received your message and will be in touch within 24 hours. Check your inbox for a confirmation email.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Booking ── -->
+  <section class="booking-section">
+    <div class="container">
+      <div class="booking-inner reveal">
+        <div class="booking-text">
+          <div class="section-label">Free Strategy Call</div>
+          <h2 class="booking-title">Book a 30-Min<br><span>Discovery Call</span></h2>
+          <p class="booking-desc">Jump on a call with our team and we'll map out exactly where we can create the most impact for your business — completely free, no obligation.</p>
+          <div class="booking-perks">
+            <div class="booking-perk">Personalized growth audit</div>
+            <div class="booking-perk">Competitor analysis overview</div>
+            <div class="booking-perk">Clear action plan, not a pitch deck</div>
+            <div class="booking-perk">No contracts, no pressure</div>
+          </div>
+        </div>
+        <div class="calendly-placeholder">
+          <div class="cp-icon">📅</div>
+          <div class="cp-title">Calendar Integration</div>
+          <div class="cp-sub">Replace this block with your Calendly embed code to enable direct booking.</div>
+          <a href="mailto:hello@mindsmartai.com?subject=Strategy Call Request" class="btn btn-primary magnetic" style="margin-top:0.5rem;">Request a Call →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="reveal-left">
+          <div class="section-label">FAQ</div>
+          <h2 class="section-title">Common<br><span>Questions</span></h2>
+          <p class="section-sub">Can't find your answer? <a href="mailto:hello@mindsmartai.com" style="color:var(--blue);font-weight:500;">Email us directly</a> and we'll reply within a few hours.</p>
+        </div>
+        <div class="faq-list reveal-right">
+          <div class="faq-item">
+            <div class="faq-question">How quickly can you start on a project? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">For most projects we can begin within 5–7 business days of contract signing. We keep capacity available for new clients and our onboarding process is streamlined so we can move fast without sacrificing quality.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Do you work with businesses outside the UAE? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">Absolutely. We work with clients across 12 countries and operate fully remotely. Our team spans multiple time zones so we're accessible to clients in Europe, North America, Asia, and beyond.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What makes MindSmartAI different from other agencies? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">Three things: AI integration in everything we do (cutting delivery time and improving precision), radical transparency with real-time reporting dashboards, and a performance-linked mindset — we succeed when you succeed, not just when we deliver a file.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How are projects priced? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">Pricing varies by scope and service. We offer both monthly retainers (starting at $1,499/mo) and project-based engagements. After a discovery call we provide a detailed, transparent proposal with no hidden fees.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Do you offer one-time projects or only retainers? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">Both. One-time projects (websites, brand identities, AI setup, audits) and ongoing monthly retainers are available. Many clients start with a one-time project and transition to a retainer as they see results.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">How do you measure and report results? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">Every client gets access to a custom reporting dashboard with real-time KPIs. We also send monthly performance reports with clear commentary on what's working, what we're optimizing, and what's next.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What information do you need to get started? <span class="faq-icon">+</span></div>
+            <div class="faq-answer">To begin we need your business goals, target audience, current digital assets, budget range, and timeline. Our discovery call covers all of this systematically — most clients are ready to move forward within 48 hours of that call.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Office Info ── -->
+  <section class="office-section">
+    <div class="container">
+      <div style="text-align:center; max-width:540px; margin:0 auto;">
+        <div class="section-label">Our Offices</div>
+        <h2 class="section-title">Where to <span>Find Us</span></h2>
+      </div>
+      <div class="office-grid">
+        <div class="office-card reveal">
+          <div class="oc-flag">🇦🇪</div>
+          <div class="oc-city">Dubai, UAE</div>
+          <div class="oc-address">Dubai Silicon Oasis, Building A4<br>Dubai, United Arab Emirates</div>
+          <div class="oc-tag"><span class="tag">HQ</span></div>
+        </div>
+        <div class="office-card reveal" style="transition-delay:0.1s;">
+          <div class="oc-flag">🇬🇧</div>
+          <div class="oc-city">London, UK</div>
+          <div class="oc-address">1 Canada Square, Canary Wharf<br>London, E14 5AB</div>
+          <div class="oc-tag"><span class="tag">Europe</span></div>
+        </div>
+        <div class="office-card reveal" style="transition-delay:0.2s;">
+          <div class="oc-flag">🌐</div>
+          <div class="oc-city">Global Remote</div>
+          <div class="oc-address">Team members across 12 countries<br>Always within your time zone</div>
+          <div class="oc-tag"><span class="tag">Remote-First</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-dot"></div>Mind<span>Smart</span>AI</a>
+        <p>AI-powered digital agency delivering intelligent solutions for businesses ready to lead their market.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul>
+        <li><a href="services.html#ai">AI Agency</a></li><li><a href="services.html#web">Web Development</a></li>
+        <li><a href="services.html#marketing">Digital Marketing</a></li><li><a href="services.html#seo">SEO</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li><li><a href="#">YouTube</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MindSmartAI. All rights reserved.</p>
+      <div class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function anim(){dot.style.left=mx+'px';dot.style.top=my+'px';rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+  document.querySelectorAll('a,button,.btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40));
+  const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+  hamburger.addEventListener('click',()=>mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  document.querySelectorAll('.btn.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*0.3}px,${y*0.5}px) scale(1.04)`;});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Form submit
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }, 1200);
+  });
+</script>
+</body>
+</html>
